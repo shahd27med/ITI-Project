@@ -29,12 +29,16 @@
                                 <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.books.index') }}">Books</a>
+                                <a class="nav-link" href="{{ route('admin.books.index') }}">📚 Manage Books</a>
                             </li>
                         @endif
+
                         @if(auth()->user()->role === 'student')
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('student.dashboard') }}">Student Dashboard</a>
+                                <a class="nav-link" href="{{ route('student.dashboard') }}">🏠 Student Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('student.books.index') }}">📚 All Books</a>
                             </li>
                         @endif
                     @endauth

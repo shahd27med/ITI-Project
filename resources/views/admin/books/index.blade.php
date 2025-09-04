@@ -2,38 +2,44 @@
 
 @section('content')
 <div class="container mt-4">
-    <h1>📚 Books List</h1>
-    <a href="{{ route('admin.books.create') }}" class="btn btn-success mb-3">Add New Book</a>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">📚 Manage Books</h2>
+        <a href="{{ route('admin.books.create') }}" class="btn btn-success">
+            ➕ Add New Book
+        </a>
+    </div>
 
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Author</th>
-                <th>Copies</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
+    @if($books->isEmpty())
+        <div class="alert alert-info text-center">No books found.</div>
+    @else
+        <div class="row">
             @foreach($books as $book)
-            <tr>
-                <td>{{ $book->id }}</td>
-                <td>{{ $book->title }}</td>
-                <td>{{ $book->author }}</td>
-                <td>{{ $book->copies }}</td>
-                <td>
-                    <a href="{{ route('admin.books.edit', $book) }}" class="btn btn-primary btn-sm">Edit</a>
-                    <form action="{{ route('admin.books.destroy', $book) }}" method="POST" class="d-inline">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm"
-                            onclick="return confirm('Are you sure?')">Delete</button>
-                    </form>
-                </td>
-            </tr>
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-lg border-0 h-100">
+                        <img src="https://via.placeholder.com/300x180.png?text=Book+Cover" class="card-img-top" alt="Book Cover">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-primary">{{ $book->title }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">✍️ {{ $book->author ?? 'Unknown Author' }}</h6>
+                            <p class="card-text small flex-grow-1">
+                                <strong>ID:</strong> {{ $book->id }} <br>
+                                <strong>ISBN:</strong> {{ $book->isbn ?? 'N/A' }} <br>
+                                <strong>Quantity:</strong> {{ $book->quantity ?? 0 }} <br>
+                                <strong>Copies:</strong> {{ $book->copies ?? 0 }} <br>
+                            </p>
+                            <p class="card-text">{{ Str::limit($book->description, 80, '...') }}</p>
+                        </div>
+                        <div class="card-footer bg-white text-center">
+                            <a href="{{ route('admin.books.edit', $book->id) }}" class="btn btn-warning btn-sm">✏️ Edit</a>
+                            <form action="{{ route('admin.books.destroy', $book->id) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             @endforeach
-        </tbody>
-    </table>
+        </div>
+    @endif
 </div>
 @endsection

@@ -39,16 +39,6 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <!-- Role Field -->
-        <div class="mt-4">
-          <label for="role" class="block text-sm font-medium text-gray-700">Role</label>
-           <select id="role" name="role" required
-             class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-200">
-             <option value="student">Student</option>
-             <option value="admin">Admin</option>
-           </select>
-        </div>
-
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
                 {{ __('Already registered?') }}

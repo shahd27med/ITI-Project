@@ -22,7 +22,6 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-      //  'student_id',
     ];
 
         protected $attributes = [

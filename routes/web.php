@@ -46,15 +46,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 // Student Routes
 // -------------------
 Route::middleware(['auth', 'student'])->prefix('student')->name('student.')->group(function () {
-
-    // Student Dashboard 
-    Route::get('/', [BorrowController::class, 'dashboard'])->name('dashboard');
-
-    // Borrow a book
-    Route::post('books/{book}/borrow', [BorrowController::class, 'borrow'])->name('books.borrow');
-
-    // Return a borrowed book
-    Route::post('borrows/{borrow}/return', [BorrowController::class, 'returnBook'])->name('books.return');
+    Route::get('/', [App\Http\Controllers\Student\BorrowController::class, 'dashboard'])->name('dashboard');
+    Route::get('books', [App\Http\Controllers\Student\BookController::class, 'index'])->name('books.index');
+    Route::post('books/{book}/borrow', [App\Http\Controllers\Student\BorrowController::class, 'borrow'])->name('books.borrow');
+    Route::post('borrows/{borrow}/return', [App\Http\Controllers\Student\BorrowController::class, 'returnBook'])->name('books.return');
 });
 
 // -------------------

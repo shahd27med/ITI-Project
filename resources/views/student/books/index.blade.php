@@ -1,33 +1,38 @@
-
 @extends('layouts.app')
 
 @section('content')
 <div class="container mt-4">
-    <h1>Available Books</h1>
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-    @endif
+    <h2 class="mb-4 text-center">📚 Available Books</h2>
 
-    <div class="row">
-        @foreach($books as $book)
-        <div class="col-md-4">
-            <div class="card mb-4 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">{{ $book->title }}</h5>
-                    <p class="card-text">Author: {{ $book->author }}</p>
-                    <p class="card-text">Quantity: {{ $book->quantity }}</p>
-                    <form method="POST" action="{{ route('student.books.borrow', $book->id) }}">
-                        @csrf
-                        <button type="submit" class="btn btn-primary">Borrow</button>
-                    </form>
+    @if($books->isEmpty())
+        <div class="alert alert-info text-center">No books available right now.</div>
+    @else
+        <div class="row">
+            @foreach($books as $book)
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-lg border-0 h-100">
+                        <img src="https://via.placeholder.com/300x180.png?text=Book+Cover" class="card-img-top" alt="Book Cover">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-primary">{{ $book->title }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">✍️ {{ $book->author ?? 'Unknown Author' }}</h6>
+                            <p class="card-text small flex-grow-1">
+                                <strong>ID:</strong> {{ $book->id }} <br>
+                                <strong>ISBN:</strong> {{ $book->isbn ?? 'N/A' }} <br>
+                                <strong>Quantity:</strong> {{ $book->quantity ?? 0 }} <br>
+                                <strong>Copies:</strong> {{ $book->copies ?? 0 }} <br>
+                            </p>
+                            <p class="card-text">{{ Str::limit($book->description, 80, '...') }}</p>
+                        </div>
+                        <div class="card-footer text-center bg-white">
+                            <small class="text-muted">
+                                Added: {{ $book->created_at->format('Y-m-d') }} <br>
+                                Updated: {{ $book->updated_at->format('Y-m-d') }}
+                            </small>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            @endforeach
         </div>
-        @endforeach
-    </div>
+    @endif
 </div>
 @endsection
-
